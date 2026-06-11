@@ -1,4 +1,11 @@
-import { describe, test, expect } from "bun:test";
-describe("agent-redundancy-mesh", () => {
-  test("module loads", async () => { const m = await import("./index"); expect(m).toBeDefined(); });
+import { describe, expect, it } from "bun:test";
+import * as Mesh from "../src";
+
+describe("Module Exports", () => {
+  it("should export core classes", () => {
+    expect(Mesh.MeshNode).toBeDefined();
+    expect(Mesh.ProviderRegistry).toBeDefined();
+    expect(Mesh.LLMProvider).toBeDefined();
+    expect(Mesh.HealthMonitor).toBeDefined();
+  });
 });
