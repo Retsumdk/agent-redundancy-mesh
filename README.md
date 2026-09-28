@@ -18,8 +18,15 @@ builds `dist/` during install, so the import below works as written:
 
 ```bash
 npm install github:Retsumdk/agent-redundancy-mesh
-# or, with bun
+```
+
+With Bun, the same install needs one extra step: Bun blocks a dependency's lifecycle scripts by
+default, so the `prepare` build does not run and the package resolves to source it cannot import.
+Trust the package to run that one script, then import it as usual:
+
+```bash
 bun add github:Retsumdk/agent-redundancy-mesh
+bun pm trust agent-redundancy-mesh   # runs the blocked `prepare` (tsc) -> dist/
 ```
 
 To work on the package itself, clone it and run the quickstart:
