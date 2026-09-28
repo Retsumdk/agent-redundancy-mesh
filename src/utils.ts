@@ -1,4 +1,4 @@
-import { MeshConfig } from './types';
+import { MeshConfig } from './types.js';
 
 export const DEFAULT_CONFIG: MeshConfig = {
   nodeId: 'node-' + Math.random().toString(36).substring(2, 9),

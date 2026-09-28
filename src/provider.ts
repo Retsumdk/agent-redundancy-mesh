@@ -1,4 +1,4 @@
-import { ProviderConfig, ProviderHealth, Task } from './types';
+import { ProviderConfig, ProviderHealth, Task } from './types.js';
 
 export abstract class BaseProvider {
   constructor(protected config: ProviderConfig) {}

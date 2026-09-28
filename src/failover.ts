@@ -1,5 +1,5 @@
-import { ProviderRegistry, BaseProvider } from './provider';
-import { Task, MeshConfig } from './types';
+import { ProviderRegistry, BaseProvider } from './provider.js';
+import { Task, MeshConfig } from './types.js';
 
 export class FailoverManager {
   constructor(

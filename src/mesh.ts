@@ -1,14 +1,14 @@
 import { EventEmitter } from 'events';
-import { MeshConfig, Task, TaskStatus, MeshEvent } from './types';
-import { ProviderRegistry } from './provider';
-import { HealthMonitor } from './monitor';
-import { FailoverManager } from './failover';
+import { MeshConfig, Task, TaskStatus, MeshEvent } from './types.js';
+import { ProviderRegistry } from './provider.js';
+import { HealthMonitor } from './monitor.js';
+import { FailoverManager } from './failover.js';
 
 export class MeshNode extends EventEmitter {
   private tasks: Map<string, Task> = new Map();
   private monitor: HealthMonitor;
   private failover: FailoverManager;
-  private syncTimer: Timer | null = null;
+  private syncTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor(
     private config: MeshConfig,

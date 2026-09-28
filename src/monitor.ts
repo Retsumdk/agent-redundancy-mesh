@@ -1,10 +1,10 @@
-import { ProviderRegistry, BaseProvider } from './provider';
-import { ProviderHealth, MeshConfig } from './types';
+import { ProviderRegistry, BaseProvider } from './provider.js';
+import { ProviderHealth, MeshConfig } from './types.js';
 import { EventEmitter } from 'events';
 
 export class HealthMonitor extends EventEmitter {
   private healthStates: Map<string, ProviderHealth> = new Map();
-  private interval: Timer | null = null;
+  private interval: ReturnType<typeof setInterval> | null = null;
 
   constructor(
     private registry: ProviderRegistry,

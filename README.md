@@ -13,8 +13,20 @@ A high-availability mesh system designed to ensure task continuity across multip
 
 ## Installation
 
+Not published to the npm registry yet, so install it straight from GitHub. The `prepare` script
+builds `dist/` during install, so the import below works as written:
+
 ```bash
-bun add agent-redundancy-mesh
+npm install github:Retsumdk/agent-redundancy-mesh
+# or, with bun
+bun add github:Retsumdk/agent-redundancy-mesh
+```
+
+To work on the package itself, clone it and run the quickstart:
+
+```bash
+git clone https://github.com/Retsumdk/agent-redundancy-mesh
+cd agent-redundancy-mesh && bun install && bun run build && bun test
 ```
 
 ## Usage
