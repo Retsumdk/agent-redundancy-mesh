@@ -49,10 +49,18 @@ describe("Agent Redundancy Mesh", () => {
     const taskId = await mesh.submitTask({ input: "Hello" });
     expect(taskId).toBeDefined();
 
-    // Wait for completion (simulated execution takes 200-700ms)
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    // Wait for completion. Simulated execution takes 200-700ms, but the
+    // provider's mock execute() fails ~10% of the time; a first-attempt
+    // failure triggers failover to the next provider after a 2000ms retry
+    // delay (exponential backoff, attempt 1). A fixed 1500ms sleep only
+    // covered the happy path and made this test flaky, so poll instead.
+    const deadline = Date.now() + 10000;
+    let task = mesh.getTask(taskId);
+    while (task && task.status !== "completed" && task.status !== "failed" && Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 250));
+      task = mesh.getTask(taskId);
+    }
 
-    const task = mesh.getTask(taskId);
     expect(task?.status).toBe("completed");
   });
 
